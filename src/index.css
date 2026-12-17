@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #091536;
+    font-family: 'Chakra Petch', 'Arial Narrow', Impact, system-ui, sans-serif;
+  }
+
+  /* Keep text fields usable on iOS despite the global user-select lock */
+  input,
+  textarea {
+    user-select: text;
+    -webkit-user-select: text;
+    touch-action: auto;
+  }
+}
+
+.font-arcade {
+  font-family: 'Russo One', 'Impact', 'Arial Black', sans-serif;
+}
+
+.font-hud {
+  font-family: 'Chakra Petch', 'Arial Narrow', system-ui, sans-serif;
+}
+
+/* Classic PS1 Thursday-Night skewed metallic title effect */
+.slam-logo-text {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e2f1ff 28%,
+    #7cc4ff 52%,
+    #ffffff 55%,
+    #a8b9d0 78%,
+    #4c6384 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 0 #0a1f52) drop-shadow(0 8px 0 #040b20)
+    drop-shadow(0 0 22px rgba(42, 162, 255, 0.72));
+}
+
+.slam-gold-text {
+  background: linear-gradient(
+    180deg,
+    #fff9d6 0%,
+    #ffe055 38%,
+    #f59e0b 62%,
+    #fff3b0 72%,
+    #d97706 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #3f1d00) drop-shadow(0 0 14px rgba(251, 191, 36, 0.75));
+}
+
+.hud-skew {
+  transform: skewX(-12deg);
+}
+
+.hud-unskew {
+  transform: skewX(12deg);
+}
+
+.ps1-panel {
+  background: linear-gradient(180deg, rgba(16, 39, 94, 0.92) 0%, rgba(7, 17, 46, 0.96) 100%);
+  border: 2px solid rgba(125, 196, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.6),
+    0 6px 20px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(37, 137, 245, 0.28);
+}
+
+@keyframes finisherPulse {
+  0%,
+  100% {
+    transform: skewX(-12deg) scale(1);
+    box-shadow: 0 0 10px #38bdf8, 0 0 22px #facc15;
+  }
+  50% {
+    transform: skewX(-12deg) scale(1.14);
+    box-shadow: 0 0 18px #facc15, 0 0 34px #38bdf8;
+  }
+}
+
+.animate-finisher-s {
+  animation: finisherPulse 0.55s ease-in-out infinite;
+}
+
+@keyframes pinPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.07);
+    filter: brightness(1.22);
+  }
+}
+
+.animate-pin-pulse {
+  animation: pinPulse 0.45s ease-in-out infinite;
+}
+
+@keyframes sheenSlide {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+  }
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  animation: sheenSlide 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes dangerFlash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.48;
+  }
+}
+
+.animate-danger {
+  animation: dangerFlash 0.38s ease-in-out infinite;
+}
